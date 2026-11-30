@@ -61,6 +61,10 @@ You will find a mix of production-related experience, sanitized references, lab/
 
 Please check the product model, software version and your own organization's policy before using a procedure. A checklist that works as a starting point still needs to be adapted to the environment.
 
+## Validation
+
+- [Validation register](./VALIDATION-REGISTER.md) - evidence standards and current validation status.
+
 ## Related portfolios
 
 - [Network Engineering](https://github.com/thnayem/network-engineering-portfolio)
