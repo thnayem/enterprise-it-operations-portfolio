@@ -22,6 +22,11 @@ The material is written as practical working references. It describes processes 
 - [IT budget and cost planning](it-budget-and-cost-planning.md) — CAPEX/OPEX, TCO, procurement comparison, renewals, forecasting, and business case.
 - [Implementation before/after evidence template](implementation-before-after-evidence-template.md) — baseline, implementation, validation, measurable outcomes, and safe public evidence review.
 
+## Workbook and practical templates
+
+- [IT Asset & Infrastructure Management Workbook Guide](templates/README.md) — 29-sheet Excel workbook covering assets, tickets, service history, purchasing and technical infrastructure registers.
+- [Download the public demo workbook](../IT_Infrastructure_Management_Public_Demo.xlsx) — use fictitious or sanitized data only; never store credentials or live company information in the public copy.
+
 ## How to use these references
 
 Adapt the templates to the organization's approval matrix, finance and procurement policies, security requirements, and actual service commitments. Keep the live asset register, quotations, contracts, credentials, site details, serial numbers and financial information in approved internal systems, not in this public repository.
