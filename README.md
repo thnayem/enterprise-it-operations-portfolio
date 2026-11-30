@@ -40,7 +40,14 @@ Some pages reflect areas I have supported at work; others are study notes, lab e
 - [Operations Runbooks](operations/README.md)
 - [IT Management & Team Operations](management/README.md)
 - [Leadership & Operations Playbook](management/leadership-and-operations-playbook.md)
-- [IT Asset & Service Management Workbook Guide](management/templates/README.md)
+- [IT Asset & Infrastructure Management Workbook Guide](management/templates/README.md)
+- [Download: IT Infrastructure Management Public Demo Workbook](./IT_Infrastructure_Management_Public_Demo.xlsx)
+
+## IT infrastructure management workbook
+
+The public demo workbook brings together asset and component registers, issue/ticket tracking, service history, maintenance, stock, vendors, procurement and technical infrastructure documentation in one Excel file. Its technical registers cover network devices, servers/VMs, CCTV/NVR, applications and services, IP/VLAN references, links, rack/port mapping, backup and recovery, configuration backup references, credential-vault references, validation, changes, licenses and sites.
+
+**This is a demonstration template, not a copy of a live company environment.** Use fictional or sanitized records in the public copy. Do not publish real device addresses, internal hostnames, network diagrams, credentials, backup files, customer or employee data, contracts or company configurations. See the [workbook guide](management/templates/README.md) for worksheet descriptions and safe-use notes.
 
 ## How I deal with operational issues
 
