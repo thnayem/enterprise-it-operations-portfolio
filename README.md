@@ -40,6 +40,7 @@ Some pages reflect areas I have supported at work; others are study notes, lab e
 - [Operations Runbooks](operations/README.md)
 - [IT Management & Team Operations](management/README.md)
 - [Leadership & Operations Playbook](management/leadership-and-operations-playbook.md)
+- [IT Asset & Service Management Workbook Guide](management/templates/README.md)
 
 ## How I deal with operational issues
 
