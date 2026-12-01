@@ -123,6 +123,151 @@ Once the service is stable, I want to understand what happened without turning t
 
 If the cause is not confirmed, I would rather say that than write a confident but unsupported explanation. An action without an owner and a due date is easy to forget.
 
+## A practical IT service management model
+
+The following is a lightweight reference model for organizing IT work. It draws on common IT service management concepts, including incident management, service request management, problem management, change enablement, monitoring and event management, service configuration management, service level management and continual improvement.
+
+This is a learning and operating reference. It does not claim that a specific employer has adopted ITIL or formally implemented these practices. The exact process, roles and approval authority must follow the organization's policies.
+
+### Keep work types distinct
+
+| Work type | Purpose | Example |
+|---|---|---|
+| Incident | Restore a service disrupted by an unplanned event | Office connectivity is unavailable |
+| Service request | Fulfil a standard, approved user request | Create an account or provide approved access |
+| Problem | Investigate the underlying cause of one or more incidents | Repeated switch uplink failures |
+| Change | Assess and authorize a change that may affect a service | Upgrade a firewall or modify a routing policy |
+| Event | Detect and assess a meaningful change of state | Interface threshold alert or backup failure |
+
+An alert is not automatically an incident, and a recurring incident should not be closed permanently without considering whether a problem investigation is needed.
+
+### Service request and incident intake
+
+A useful intake record should capture:
+- Requester and affected user/team, stored in the approved service system.
+- Service, location or asset affected, using approved identifiers.
+- Clear description, time observed and business impact.
+- Urgency, priority, owner and next update time.
+- Related incident, problem, change or known workaround where applicable.
+- Resolution summary, user/service-owner confirmation and closure category.
+
+For access, procurement and security-sensitive requests, record the required approval before fulfilment. Do not treat a ticket as authorization by itself.
+
+### Prioritization using impact and urgency
+
+Priority should reflect business impact and urgency, not simply the seniority of the requester. The matrix below is illustrative; each organization should define its own categories and response targets.
+
+| Impact / urgency | High urgency | Medium urgency | Low urgency |
+|---|---|---|---|
+| High impact | Critical | High | High |
+| Medium impact | High | Medium | Medium |
+| Low impact | Medium | Low | Low |
+
+Consider the number of users affected, criticality of the service, workarounds, security/data-loss exposure, business deadlines and dependencies. Reassess priority when the impact changes.
+
+### Change enablement and safe execution
+
+Before a change, document:
+1. Business reason, scope, affected services and change owner.
+2. Risk, dependencies, expected impact and stakeholder communication.
+3. Required approval under the organization's authority matrix.
+4. Implementation steps, validation criteria and maintenance window.
+5. Backup/baseline, rollback trigger, rollback owner and recovery method.
+
+After the change, record what was actually done, observed validation results, any deviation, service-owner confirmation and remaining actions. An emergency change should still be recorded and reviewed according to the organization's emergency process.
+
+### Problem investigation
+
+For recurring or high-impact incidents, keep a problem record separate from the individual incident records. Capture the symptoms, related incidents, timeline, evidence, suspected and confirmed causes, workaround, corrective action owner and target date.
+
+Use terms carefully:
+- **Suspected cause:** a reasonable explanation that still needs evidence.
+- **Root cause:** a cause supported by investigation evidence.
+- **Known error:** a documented problem with a known cause and/or workaround.
+
+Do not label an explanation as a root cause just because it is plausible.
+
+## Roles and responsibility example
+
+One person may hold more than one role in a small team. The table is a generic RACI example, not a statement about any employer's reporting structure.
+
+- **R:** Responsible for doing the work.
+- **A:** Accountable for the outcome or approval.
+- **C:** Consulted before the action or decision.
+- **I:** Informed of progress or outcome.
+
+| Activity | Service owner / business | IT coordinator | Technical engineer | Approver |
+|---|---|---|---|---|
+| Confirm business impact | A/R | C | C | I |
+| Triage and coordinate incident | C | A/R | R | I |
+| Diagnose technical fault | I | C | A/R | I |
+| Approve planned change | C | R | C | A |
+| Execute approved change | I | A | R | I |
+| Confirm service outcome | A/R | R | C | I |
+| Review recurring problem | C | A | R | I |
+
+The accountable role and approval authority must be explicitly assigned in the real process. Never infer approval from someone being copied on an email or ticket.
+
+## Service levels and operational measures
+
+Service level targets should be agreed with service owners and stakeholders. The following values are examples of how a service-level table can be structured; they are not recommended universal targets or commitments.
+
+| Priority | Example response target | Example update rhythm | Notes |
+|---|---:|---|---|
+| Critical | 15 minutes | Every 30 minutes | Illustrative only; define coverage and escalation |
+| High | 30 minutes | Every 60 minutes | Illustrative only |
+| Medium | 4 business hours | Once per business day | Illustrative only |
+| Low | 1 business day | At agreed milestone | Illustrative only |
+
+Define the service hours, clock start/stop rules, exclusions, pause conditions, escalation path and reporting owner before publishing an SLA. An internal OLA should describe the support commitments between teams that help meet an external service target.
+
+### KPI definitions
+
+Choose a small set of measures that support service improvement. Agree the data source, reporting period, exclusions and owner before comparing results.
+
+| Measure | Practical definition | Interpretation caution |
+|---|---|---|
+| Incident volume | Count of incidents in the reporting period | Segment by service and priority |
+| SLA response compliance | Incidents responded to within target ÷ eligible incidents × 100 | Define eligible records and business hours |
+| Mean time to acknowledge (MTTA) | Average time from recorded start to first meaningful acknowledgement | Acknowledgement is not restoration |
+| Mean time to restore (MTTR) | Average time from service impact start to service restoration | Define restoration and partial-service rules |
+| Change success rate | Successful changes ÷ completed changes × 100 | Define success, emergency changes and failed changes |
+| Reopen rate | Reopened resolved tickets ÷ resolved tickets × 100 | Review reasons; do not discourage valid reopening |
+| Backup success rate | Successful scheduled backup jobs ÷ scheduled jobs × 100 | Job success is not proof of recoverability |
+| Restore test completion | Completed restore tests ÷ planned restore tests × 100 | Record scope and actual recovery validation |
+
+Avoid using a single KPI to judge an individual. Measures can be distorted by ticket categorization, service complexity, external dependencies and reporting habits. Pair quantitative measures with service-owner feedback and evidence from reviews.
+
+## Service configuration and asset records
+
+A configuration management database (CMDB) or asset register should contain only information the organization can maintain accurately. Start with the minimum useful record and expand based on operational need.
+
+Possible fields include:
+- Unique asset or configuration-item ID and item type.
+- Service supported, business owner and technical owner.
+- Environment, status, lifecycle stage and criticality.
+- Manufacturer/model and approved software or firmware version.
+- Location or logical service relationship, restricted to authorized users.
+- Support/warranty dates and supplier reference.
+- Dependencies, related services and last verification date.
+- Record source, last updated by and review date.
+
+Do not put passwords, private keys, recovery codes or unrestricted network diagrams in a CMDB. Link to approved secret-management or documentation systems instead. A record is useful only if ownership, update responsibility and reconciliation frequency are clear.
+
+## Continual improvement cycle
+
+A small improvement should have a clear problem statement and a way to check whether the change helped.
+
+1. Identify a recurring issue, service risk or avoidable manual task.
+2. Record the baseline and the evidence source.
+3. Agree the desired outcome with the service owner.
+4. Assign an owner, due date and dependencies.
+5. Implement the improvement through the appropriate change or work process.
+6. Compare the result with the baseline and record unintended effects.
+7. Keep, adjust or reverse the change; update the runbook and knowledge base.
+
+An improvement is not complete just because a task was closed. Confirm the intended outcome and make the learning available to the next person.
+
 ## What I want to keep improving
 
 I want to become better at planning work, supporting colleagues, handling difficult incidents and communicating with people who are not technical. I will not know every answer, and I do not expect anyone else to. What matters to me is being honest about the situation, taking responsibility for my part and making sure the team learns something useful from the work.
