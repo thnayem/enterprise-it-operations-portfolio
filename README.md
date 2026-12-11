@@ -1,7 +1,9 @@
-# Enterprise IT Operations Portfolio
+# Enterprise IT Infrastructure & Operations Portfolio | Tanvir Nayem
 
-**Md. Tanvir Hossain**  
-Enterprise IT Infrastructure | IT Operations | Service Coordination
+**Tanvir Nayem (Md. Tanvir Hossain)**  
+Enterprise IT Infrastructure | IT Operations | Service Coordination | Bangladesh
+
+This is the enterprise IT operations portfolio of Tanvir Nayem (GitHub: `thnayem`), also known as Md. Tanvir Hossain. I have 6+ years of experience across enterprise IT and ISP environments, supporting infrastructure, network and system administration, service operations and vendor coordination.
 
 This repository covers the day-to-day services that keep an organization running: telephony, CCTV, fiber, monitoring, email, endpoint support, ERP, databases and attendance systems. It also includes working notes on incidents, vendors, assets and team coordination.
 
