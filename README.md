@@ -3,9 +3,9 @@
 **Tanvir Nayem (Md. Tanvir Hossain)**  
 IT Infrastructure & Operations | ITSM | Vendor & Budget Coordination | Technical Team Leadership | Bangladesh
 
-This is the enterprise IT operations portfolio of Tanvir Nayem (GitHub: `thnayem`), also known as Md. Tanvir Hossain. I have 6+ years of experience across corporate IT and ISP environments. My current corporate IT operations support 250+ users, with responsibilities spanning service delivery, incident and change coordination, vendor and procurement coordination, IT budget planning support and business continuity.
+This is the enterprise IT operations portfolio of Tanvir Nayem (GitHub: `thnayem`), also known as Md. Tanvir Hossain. I have 6+ years of experience across corporate IT and ISP environments. My current corporate IT operations at Cocola Food Products Ltd. support 250+ users, with responsibilities spanning service delivery, incident and change coordination, vendor and procurement coordination, IT budget planning support and business continuity. Earlier experience at City Link Communication and SoftifyBD Ltd., plus freelance assignments, included ISP and enterprise operations, multi-site infrastructure support, remote troubleshooting, multi-vendor technical coordination and service delivery across corporate, education, government and project-office environments.
 
-This repository covers the day-to-day services that keep an organization running: telephony, CCTV, fiber, monitoring, email, endpoint support, ERP, databases and attendance systems. It also includes practical references for Incident, Problem and Change Management, service requests, asset inventory, configuration records, vendor coordination, procurement and IT budget planning support.
+This repository covers the day-to-day services that keep an organization running across sites and business functions: telephony, CCTV, fiber, monitoring, email, endpoint support, ERP, databases and attendance systems. It also includes practical references for Incident, Problem and Change Management, service requests, asset inventory, configuration records, vendor coordination, procurement and IT budget planning support.
 
 Some pages reflect areas I have supported at work; others are study notes, lab examples or reusable checklists. A template is a starting point, not proof that a particular process was formally used by an employer.
 
