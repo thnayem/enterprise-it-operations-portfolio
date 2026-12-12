@@ -5,7 +5,7 @@ Enterprise IT Infrastructure | IT Operations | Service Coordination | Bangladesh
 
 This is the enterprise IT operations portfolio of Tanvir Nayem (GitHub: `thnayem`), also known as Md. Tanvir Hossain. I have 6+ years of experience across enterprise IT and ISP environments, supporting infrastructure, network and system administration, service operations and vendor coordination.
 
-This repository covers the day-to-day services that keep an organization running: telephony, CCTV, fiber, monitoring, email, endpoint support, ERP, databases and attendance systems. It also includes working notes on incidents, vendors, assets and team coordination.
+This repository covers the day-to-day services that keep an organization running: telephony, CCTV, fiber, monitoring, email, endpoint support, ERP, databases and attendance systems. It also includes practical references for Incident, Problem and Change Management, service requests, asset inventory, configuration records, vendor coordination, procurement and IT budget planning support.
 
 Some pages reflect areas I have supported at work; others are study notes, lab examples or reusable checklists. A template is a starting point, not proof that a particular process was formally used by an employer.
 
@@ -26,7 +26,9 @@ Some pages reflect areas I have supported at work; others are study notes, lab e
 | Attendance Systems | Face/fingerprint terminals, data flow, synchronization and troubleshooting |
 | Data Centre & DR | Facility operations, backup strategy, RPO/RTO planning and recovery dependencies |
 | Power & Cooling | UPS, generator, load, energy monitoring, cooling, airflow and rack planning |
-| Vendor & Asset Operations | Supplier evaluation, SLA, warranty, inventory, procurement and lifecycle tracking |
+| IT Service Management | Incident handling, recurring-issue investigation, change coordination, service requests, escalation and service improvement |
+| Asset & Configuration Management | Asset inventory, lifecycle tracking, configuration records, documentation and change references |
+| Budget & Vendor Operations | Budget planning support, expenditure monitoring, cost optimisation, supplier evaluation, SLA, warranty and procurement coordination |
 
 ## Browse the repository
 
@@ -61,7 +63,7 @@ I have also learned how much a good handover matters. The next person should not
 
 ## The management and coordination side
 
-The management section contains working references for incident handling, task prioritization, team coordination, vendor and SLA follow-up, asset lifecycle, procurement and operational reporting.
+The management section contains working references for incident handling, problem investigation, change coordination, service requests, task prioritization, team coordination, vendor and SLA follow-up, asset lifecycle, configuration documentation, budget planning support, procurement and operational reporting.
 
 I am interested in growing further into infrastructure leadership, so I use these notes to organize the way I think about the work. They are not meant to suggest that I held a particular management title, controlled a specific budget or delivered a KPI result unless I have evidence for that claim. I will add real examples when I can share them responsibly.
 
