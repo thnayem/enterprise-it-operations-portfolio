@@ -16,6 +16,7 @@ The material is a mix of practical references, study notes, independent examples
 | CCTV & NVR | IP cameras, NVR/VMS, recording, storage and retention |
 | Fiber Connectivity | Optical links, SFPs, media converters and fiber troubleshooting |
 | Monitoring | LibreNMS, Cacti, SNMP, device onboarding, graphs and alerts |
+| Security Monitoring | Wazuh SIEM installation, Windows/Linux agent deployment, endpoint event monitoring and basic alert review |
 | Email Services | Mail administration, mailbox setup, mail flow, DNS records and Outlook |
 | End-user & Hardware | Printer/scanner/NAS, PC and laptop upgrades, Windows installation and diagnostics |
 | ERP Support | User support, application triage, developer coordination and change handling |
@@ -33,6 +34,7 @@ The material is a mix of practical references, study notes, independent examples
 - [CCTV, NVR & Storage](cctv-nvr/README.md)
 - [Fiber Connectivity](fiber-connectivity/README.md)
 - [LibreNMS & Cacti Monitoring](monitoring/README.md)
+- [Wazuh SIEM: Installation & Endpoint Monitoring](security-monitoring/wazuh/README.md)
 - [Mail Services](mail-services/README.md)
 - [Endpoint, Printer, NAS & Hardware Support](endpoint-support/README.md)
 - [ERP Application Support](erp-support/README.md)
