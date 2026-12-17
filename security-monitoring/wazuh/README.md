@@ -6,7 +6,7 @@ This section documents a foundational Wazuh SIEM lab covering central deployment
 
 The goal is to demonstrate how an infrastructure administrator can centralize endpoint security telemetry and review relevant events from a single monitoring platform.
 
-**Scope:** Wazuh installation, agent deployment, Windows event monitoring, Linux log monitoring, basic alert review, and operational troubleshooting.
+**Scope:** Wazuh installation, agent deployment, Windows/Linux endpoint monitoring, MikroTik core router and switch security-event monitoring, ERP and mail server log monitoring, basic alert review, and operational troubleshooting.
 
 This is a technical lab reference. It is not a claim of a production SOC deployment or a complete security operations programme.
 
@@ -27,6 +27,29 @@ This is a technical lab reference. It is not a claim of a production SOC deploym
        | Security/System    |           | Authentication /   |
        | Event Logs         |           | system logs        |
        +--------------------+           +--------------------+
+
+       +----------------------------+
+       | MikroTik core & switches   |
+       | Syslog events              |
+       +-------------+--------------+
+                     |
+                     v
+       +----------------------------+
+       | Linux Syslog receiver      |
+       | + Wazuh Agent              |
+       +-------------+--------------+
+                     |
+                     v
+                 Wazuh Server
+
+       +----------------------------+
+       | ERP / Mail / Other Servers |
+       | Wazuh Agent + selected    |
+       | application/service logs  |
+       +-------------+--------------+
+                     |
+                     v
+                 Wazuh Server
 ```
 
 Agents collect configured endpoint data and forward it to the Wazuh server for analysis and visualization.
@@ -39,6 +62,12 @@ Agents collect configured endpoint data and forward it to the Wazuh server for a
 | Windows endpoint | Windows event and endpoint telemetry collection |
 | Linux endpoint | Linux authentication and system log collection |
 | Wazuh agent | Endpoint-side collection and secure communication |
+| MikroTik core router | Syslog collection for authentication, firewall, system, and configuration-related events |
+| Managed switches | Syslog collection for supported system, authentication, port-security, and configuration events |
+| Syslog receiver / relay | Receives network-device syslog and makes selected logs available to Wazuh collection |
+| ERP server | Agent-based host monitoring plus configured ERP/application log collection |
+| Mail server | Agent-based host monitoring plus mail-service and authentication log collection |
+| Other application servers | Agent-based operating-system monitoring and selected application/service logs |
 
 ## 1. Wazuh server installation
 
@@ -89,7 +118,43 @@ Typical Linux monitoring areas include:
 
 **Official log collection guide:** https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/index.html
 
-## 4. Basic monitoring and validation
+## 4. Network-device monitoring: MikroTik core router and switches
+
+Network devices generally do not run the Wazuh endpoint agent. Collect their supported event logs through Syslog.
+
+1. Configure the MikroTik core router and managed switches to send selected Syslog facilities and severities to a dedicated Linux Syslog receiver or relay.
+2. Restrict Syslog traffic to the approved management network and receiver address. Prefer a protected management path and use a transport/security option supported by the device and receiver.
+3. Configure the receiver to write each device's logs to separate files or clearly identifiable streams.
+4. Install and enroll a Wazuh agent on the Linux receiver, then configure Wazuh log collection for those files.
+5. Validate that each event retains useful device identity, timestamp, severity, and message details.
+6. Create or tune decoders and rules only after reviewing representative sanitized log samples.
+
+Potential monitoring use cases include:
+
+- Router and switch administrator authentication successes/failures
+- Configuration and administrative changes
+- Firewall or access-control events exported by the device
+- Interface state changes and system warnings, where logged
+- Device reboot, service, and system events
+
+**Important distinction:** Wazuh is used here for security-event and log monitoring. Interface utilization, availability polling, SNMP graphs, and performance monitoring are normally handled by an NMS such as LibreNMS or another network monitoring platform. Syslog collection is not full SNMP monitoring.
+
+## 5. ERP, mail, and other server monitoring
+
+Deploy a Wazuh agent on each supported server and configure collection of relevant operating-system and application logs.
+
+| Server role | Suggested monitoring sources |
+|---|---|
+| ERP application server | OS authentication, application logs, web server logs, service failures, and administrative activity |
+| Mail server | OS authentication, mail transfer/service logs, mail queue or service errors, and administrative changes |
+| Database server | Authentication/audit logs where enabled, service logs, privileged access, and configuration changes |
+| Web server | Web server access/error logs, TLS/service events, OS authentication, and file integrity |
+| Backup server | Authentication, backup job logs, repository access, job failures, and configuration changes |
+| Virtualization host | Host authentication, administrative events, service logs, and configuration changes |
+
+Application log paths, formats, permissions, and collection settings vary by product and deployment. Identify the correct log sources first, then configure Wazuh log collection and validate parsing with sample events. Avoid collecting sensitive message bodies, credentials, tokens, or unnecessary personal data.
+
+## 6. Basic monitoring and validation
 
 Use only endpoints and accounts that you own or are authorized to administer.
 
@@ -99,13 +164,18 @@ Use only endpoints and accounts that you own or are authorized to administer.
 | Windows account change | The event is visible with the correct endpoint and timestamp |
 | Linux SSH authentication | Authentication records are collected |
 | Linux user/session activity | Relevant events can be located and reviewed |
-| Agent health | Both endpoints remain connected and report current status |
+| Agent health | Windows and Linux endpoints remain connected and report current status |
+| MikroTik Syslog | Router events arrive with identifiable device and timestamp |
+| Switch Syslog | Supported switch events arrive through the relay |
+| ERP application logs | Selected ERP service/application events are collected |
+| Mail service logs | Selected mail-service and authentication events are collected |
+| Other server logs | Each enrolled server reports expected host and service events |
 
 For a controlled authentication test, use a dedicated lab account and a small number of intentional failed sign-in attempts. Review the resulting event details, including endpoint, username, source information when available, timestamp, and rule description. Do not generate noisy or disruptive test traffic on production systems.
 
 An alert is an investigation lead, not proof of malicious activity. Validate the surrounding context before classifying an event as an incident.
 
-## 5. Basic troubleshooting
+## 7. Basic troubleshooting
 
 | Symptom | Checks |
 |---|---|
@@ -130,6 +200,8 @@ This foundational lab demonstrates the ability to:
 
 - Deploy a centralized Wazuh SIEM environment.
 - Enroll and monitor Windows and Linux endpoints.
+- Collect selected MikroTik core router and managed-switch security events through Syslog.
+- Monitor ERP, mail, database, web, backup, and other server logs through agents and configured log sources.
 - Identify and review basic authentication and system events.
 - Verify agent health and troubleshoot common collection issues.
 - Use centralized security telemetry as an input to incident review and operational reporting.
@@ -140,3 +212,4 @@ This foundational lab demonstrates the ability to:
 - [Quickstart installation](https://documentation.wazuh.com/current/quickstart.html)
 - [Wazuh agent installation](https://documentation.wazuh.com/current/installation-guide/wazuh-agent/index.html)
 - [Log data collection](https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/index.html)
+- [Wazuh log collection configuration](https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/how-it-works.html)
