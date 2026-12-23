@@ -13,8 +13,8 @@ The material is a mix of practical references, study notes, independent examples
 | Area | Topics |
 |---|---|
 | IP Telephony | Fanvil GRP2601, Grandstream UCM6301, extensions, SIP trunks, provisioning and call routing |
-| CCTV & NVR | IP cameras, NVR/VMS, recording, storage and retention |
-| Fiber Connectivity | Optical links, SFPs, media converters and fiber troubleshooting |
+| CCTV & NVR | IP cameras, multi-site NVR/VMS, EPON/ONU camera access, recording, storage and retention |
+| Fiber Connectivity | Optical links, EPON OLT/splitter/ONU architecture, ONU-to-PoE camera connectivity, SFPs and fiber troubleshooting |
 | Monitoring | LibreNMS, Cacti, SNMP, device onboarding, graphs and alerts |
 | Security Monitoring | Wazuh SIEM installation, Windows/Linux agent deployment, endpoint event monitoring and basic alert review |
 | Email Services | Mail administration, mailbox setup, mail flow, DNS records and Outlook |
@@ -32,7 +32,7 @@ The material is a mix of practical references, study notes, independent examples
 
 - [IP Telephony](telephony/README.md)
 - [CCTV, NVR & Storage](cctv-nvr/README.md)
-- [Fiber Connectivity](fiber-connectivity/README.md)
+- [Fiber Connectivity, EPON & ONU Camera Access](fiber-connectivity/README.md)
 - [LibreNMS & Cacti Monitoring](monitoring/README.md)
 - [Wazuh SIEM: Installation & Endpoint Monitoring](security-monitoring/wazuh/README.md)
 - [Mail Services](mail-services/README.md)
