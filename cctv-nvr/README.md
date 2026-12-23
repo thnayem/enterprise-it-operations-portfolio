@@ -9,12 +9,32 @@ A camera estate described as **800+ cameras** should be treated as a scale-plann
 ## High-Level Architecture
 
 1. IP cameras connect to managed PoE access switches.
-2. Access switches aggregate to distribution/core switches over copper or optical uplinks.
-3. CCTV traffic is segmented from user and server networks using dedicated VLANs and access controls.
-4. NVR/VMS recording services are deployed according to validated channel and throughput limits.
-5. Storage is designed for required retention, disk failure tolerance and rebuild behavior.
-6. Monitoring covers camera reachability, recording status, storage health and server availability.
-7. Authorized operators access live and recorded video through controlled client access.
+2. At remote factory buildings or camera zones, an EPON ONU may provide the optical handoff to a local Ethernet/PoE access switch; the ONU is not assumed to power cameras unless it has suitable integrated PoE.
+3. ONU/access-switch uplinks aggregate over the optical distribution network and EPON OLT, or over dedicated point-to-point fiber, toward the CCTV core.
+4. Access switches aggregate to distribution/core switches over copper or optical uplinks.
+5. CCTV traffic is segmented from user and server networks using dedicated VLANs and access controls.
+6. NVR/VMS recording services are deployed according to validated channel and throughput limits.
+7. Storage is designed for required retention, disk failure tolerance and rebuild behavior.
+8. Monitoring covers camera reachability, recording status, storage health and server availability.
+9. Authorized operators access live and recorded video through controlled client access.
+
+## EPON / ONU Connectivity Design
+
+For multi-building or multi-site deployments, an EPON access layer can connect distributed camera zones through an OLT, passive optical splitters and remote ONUs.
+
+`CCTV Core` → `EPON OLT` → `Feeder Fiber` → `Passive Splitter` → `ONU` → `Managed PoE Switch` → `IP Cameras`
+
+Design and validation points:
+
+- Verify OLT/ONU standard and vendor compatibility, optical class, splitter ratio, optical power budget and supported distance.
+- Calculate shared PON bandwidth against aggregate camera bitrates, concurrent live views and playback/export demand. Include headroom and verify OLT uplink capacity.
+- Confirm VLAN tagging and isolation end to end, including the OLT service profile, ONU Ethernet port and downstream switch.
+- The ONU provides an Ethernet handoff; camera power normally comes from the downstream PoE switch. Validate PoE port and total power budgets plus local UPS runtime.
+- Monitor ONU registration, optical levels, PON utilization, Ethernet errors, PoE status and camera recording health.
+- Identify shared failure points such as feeder fiber, splitter, OLT, ONU power and remote PoE switch. Document recovery and any local recording fallback.
+- Validate exact device models and firmware in a pilot before scaling across sites.
+
+See [Fiber Connectivity, EPON & ONU-Based CCTV Access](../fiber-connectivity/README.md) for the optical access design and troubleshooting checklist.
 
 ## Camera Onboarding Checklist
 
@@ -60,6 +80,8 @@ This is a simplified decimal estimate before RAID, filesystem, free-space, metad
 | RAID level and hot spare policy | Changes usable capacity and resilience |
 | NVR/VMS throughput and channel licenses | Determines recorder/server count |
 | Playback/export concurrency | Adds compute and network demand |
+| EPON split ratio and provisioned PON bandwidth | Determines optical reach and shared access capacity |
+| ONU Ethernet port speed and PoE switch capacity | Determines camera-zone uplink and power limits |
 
 ## Large-Scale NVR/VMS Design Considerations
 
