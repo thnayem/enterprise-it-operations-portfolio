@@ -9,6 +9,39 @@ This section documents SIP endpoint and IP-PBX administration concepts using:
 
 The examples are generic references. Menu names, firmware options and supported features can vary by device firmware and deployment configuration.
 
+## Deployment Experience: UCM6301 with Multi-Vendor IP Phones
+
+The following deployment scope reflects hands-on operational experience:
+
+- **IP-PBX:** Grandstream UCM6301.
+- **VoIP services:** Two VoIP connections integrated with the PBX environment.
+- **IP phone estate:** 100+ Fanvil and Grandstream IP phones.
+- **PBX configuration:** SIP trunk setup, extension provisioning, endpoint registration and call-routing configuration.
+- **Routing:** Outbound route patterns and inbound routing to the appropriate extensions or call groups.
+
+This documents the equipment and scope handled; carrier-specific settings, dial plans, phone models and topology are intentionally omitted from the public repository.
+
+## SIP Trunk and Route Pattern Design
+
+A typical call flow is:
+
+`Fanvil / Grandstream IP Phone` → `SIP Extension on UCM6301` → `Outbound Route / Dial Pattern` → `SIP Trunk` → `VoIP Provider`
+
+For inbound calls, the provider delivers the call through the configured SIP trunk; the UCM inbound route matches the DID or configured destination and forwards it to an extension, ring group, IVR or other authorized destination.
+
+When configuring route patterns, validate:
+
+- The intended number format and dial pattern for each destination class.
+- Which SIP trunk or trunk selection policy the route uses.
+- Route priority/order where multiple routes may match.
+- Extension permissions and calling restrictions.
+- Caller ID presentation and provider-required number format.
+- Inbound DID matching and destination mapping.
+- Failover behavior if one VoIP connection or trunk becomes unavailable.
+- Test cases for permitted, rejected, internal, inbound and outbound calls.
+
+**Illustrative pattern only:** A prefix-based pattern such as `9X.` may be used in some dial plans to select an outside line, but the exact pattern must match the organization's numbering plan and provider requirements. Do not copy this example into a live PBX without validation.
+
 ## Typical Implementation Workflow
 
 1. Confirm LAN/VLAN, DHCP, DNS, gateway, NTP and PoE requirements.
