@@ -31,6 +31,7 @@ The material is a mix of practical references, study notes, independent examples
 ## Browse the repository
 
 - [IP Telephony](telephony/README.md)
+- [Cocola Office IT Infrastructure Setup Case Study](case-studies/cocola-office-it-infrastructure-setup.md)
 - [CCTV, NVR & Storage](cctv-nvr/README.md)
 - [Fiber Connectivity, EPON & ONU Camera Access](fiber-connectivity/README.md)
 - [LibreNMS & Cacti Monitoring](monitoring/README.md)
