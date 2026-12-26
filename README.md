@@ -77,3 +77,13 @@ Company records, customer information, credentials, private configurations and c
 
 ---
 Maintained by [Md. Tanvir Hossain](https://github.com/thnayem).
+
+
+## Licensing
+
+This repository uses separate licenses by content type:
+
+- **MIT License** ([LICENSE](./LICENSE)): applies to original scripts, automation code, and software code authored by Md. Tanvir Hossain.
+- **CC BY 4.0** ([LICENSE-CC-BY-4.0](./LICENSE-CC-BY-4.0)): applies to original technical documentation, runbooks, tutorials, written explanations, diagrams, and templates authored by Md. Tanvir Hossain. Reuse requires appropriate attribution and an indication of changes.
+
+Copyright © 2026 Md. Tanvir Hossain. Third-party materials, vendor assets, trademarks, supplied packages, and content whose rights belong to others are excluded and remain subject to their respective terms. The licenses apply only to original material that I am authorized to license.
